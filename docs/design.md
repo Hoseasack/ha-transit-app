@@ -22,6 +22,9 @@ Added: `brand/icon.png` (original artwork), `scripts/capture_fixtures.py`.
 - Entries sharing a key share one monthly counter. Each entry stops when that
   total reaches its own budget.
 - Editing filters in options updates the entry's unique ID.
+- Every attempted call counts against the month, including failed ones.
+- The monthly counter resets on the 1st in UTC. Transit does not say which time
+  zone it uses.
 
 ## Publishing is gated
 
