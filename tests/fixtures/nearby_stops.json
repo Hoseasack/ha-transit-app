@@ -1,0 +1,49 @@
+{
+  "stops": [
+    {
+      "city_name": "",
+      "distance": 180,
+      "global_stop_id": "TST:1002",
+      "location_type": 0,
+      "parent_station": null,
+      "raw_stop_id": "1002",
+      "route_type": 3,
+      "rt_stop_id": "1002",
+      "stop_code": "1002",
+      "stop_lat": 10.0016,
+      "stop_lon": 20.0,
+      "stop_name": "Second / Main",
+      "wheelchair_boarding": 0
+    },
+    {
+      "city_name": "",
+      "distance": 45,
+      "global_stop_id": "TST:1001",
+      "location_type": 0,
+      "parent_station": null,
+      "raw_stop_id": "1001",
+      "route_type": 3,
+      "rt_stop_id": "1001",
+      "stop_code": "1001",
+      "stop_lat": 10.0004,
+      "stop_lon": 20.0,
+      "stop_name": "First / Main",
+      "wheelchair_boarding": 0
+    },
+    {
+      "city_name": "",
+      "distance": 210,
+      "global_stop_id": "TST:1003",
+      "location_type": 0,
+      "parent_station": null,
+      "raw_stop_id": "1003",
+      "route_type": 3,
+      "rt_stop_id": "1003",
+      "stop_code": "1003",
+      "stop_lat": 10.0019,
+      "stop_lon": 20.0,
+      "stop_name": "First / Main",
+      "wheelchair_boarding": 0
+    }
+  ]
+}

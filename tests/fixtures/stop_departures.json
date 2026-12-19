@@ -1,0 +1,366 @@
+{
+  "route_departures": [
+    {
+      "alerts": [],
+      "compact_display_short_name": {
+        "boxed_text": "",
+        "elements": [
+          null,
+          "BLUE",
+          null
+        ],
+        "route_name_redundancy": false
+      },
+      "fares": [],
+      "global_route_id": "TST:1",
+      "global_stop_id": "TST:1001",
+      "merged_itineraries": [
+        {
+          "closest_stop": {
+            "city_name": "",
+            "global_stop_id": "TST:1001",
+            "location_type": 0,
+            "parent_station": null,
+            "raw_stop_id": "1001",
+            "route_type": 3,
+            "rt_stop_id": "1001",
+            "stop_code": "1001",
+            "stop_lat": 10.0,
+            "stop_lon": 20.0,
+            "stop_name": "First / Main",
+            "wheelchair_boarding": 0
+          },
+          "direction_id": 0,
+          "itineraries": [
+            {
+              "branch_code": "",
+              "canonical_itinerary": true,
+              "direction_headsign": "University",
+              "direction_id": 0,
+              "headsign": "University",
+              "internal_itinerary_id": "10",
+              "is_active": true,
+              "merged_headsign": "University"
+            },
+            {
+              "branch_code": "",
+              "canonical_itinerary": true,
+              "direction_headsign": "University",
+              "direction_id": 0,
+              "headsign": "University",
+              "internal_itinerary_id": "11",
+              "is_active": true,
+              "merged_headsign": "University"
+            }
+          ],
+          "schedule_items": [
+            {
+              "arrival_time": 1800000450,
+              "departure_time": 1800000450,
+              "internal_itinerary_id": "10",
+              "is_cancelled": false,
+              "is_last": false,
+              "is_real_time": true,
+              "rt_trip_id": "T10-4",
+              "scheduled_arrival_time": 1800000240,
+              "scheduled_departure_time": 1800000240,
+              "trip_search_key": "TST:1:10:4:0",
+              "wheelchair_accessible": 1,
+              "rt_updated_at": 1799999970
+            },
+            {
+              "arrival_time": 1800000960,
+              "departure_time": 1800000960,
+              "internal_itinerary_id": "11",
+              "is_cancelled": false,
+              "is_last": false,
+              "is_real_time": true,
+              "rt_trip_id": "T11-16",
+              "scheduled_arrival_time": 1800000960,
+              "scheduled_departure_time": 1800000960,
+              "trip_search_key": "TST:1:11:16:0",
+              "wheelchair_accessible": 1,
+              "rt_updated_at": 1799999970
+            },
+            {
+              "arrival_time": 1800001800,
+              "departure_time": 1800001800,
+              "internal_itinerary_id": "10",
+              "is_cancelled": false,
+              "is_last": false,
+              "is_real_time": true,
+              "rt_trip_id": "T10-29",
+              "scheduled_arrival_time": 1800001740,
+              "scheduled_departure_time": 1800001740,
+              "trip_search_key": "TST:1:10:29:0",
+              "wheelchair_accessible": 1,
+              "rt_updated_at": 1799999970
+            },
+            {
+              "arrival_time": 1800002640,
+              "departure_time": 1800002640,
+              "internal_itinerary_id": "11",
+              "is_cancelled": false,
+              "is_last": false,
+              "is_real_time": false,
+              "rt_trip_id": "T11-44",
+              "scheduled_arrival_time": 1800002640,
+              "scheduled_departure_time": 1800002640,
+              "trip_search_key": "TST:1:11:44:0",
+              "wheelchair_accessible": 1
+            }
+          ]
+        }
+      ],
+      "mode_key": "Rapid Transit",
+      "mode_name": "Rapid Transit",
+      "real_time_route_id": "BLUE",
+      "route_color": "336699",
+      "route_display_short_name": {
+        "boxed_text": "",
+        "elements": [
+          null,
+          "BLUE",
+          null
+        ],
+        "route_name_redundancy": false
+      },
+      "route_image": "",
+      "route_long_name": "",
+      "route_network_id": "Test Transit|Testville",
+      "route_network_name": "Test Transit",
+      "route_short_name": "BLUE",
+      "route_text_color": "ffffff",
+      "route_timezone": "America/Winnipeg",
+      "route_type": 3,
+      "sorting_key": "BLUE",
+      "tts_long_name": "",
+      "tts_short_name": "BLUE",
+      "vehicle": {
+        "image": "",
+        "name": "bus",
+        "name_inflection": "bus"
+      }
+    },
+    {
+      "alerts": [],
+      "compact_display_short_name": {
+        "boxed_text": "",
+        "elements": [
+          null,
+          "75",
+          null
+        ],
+        "route_name_redundancy": false
+      },
+      "fares": [],
+      "global_route_id": "TST:2",
+      "global_stop_id": "TST:1001",
+      "merged_itineraries": [
+        {
+          "closest_stop": {
+            "city_name": "",
+            "global_stop_id": "TST:1001",
+            "location_type": 0,
+            "parent_station": null,
+            "raw_stop_id": "1001",
+            "route_type": 3,
+            "rt_stop_id": "1001",
+            "stop_code": "1001",
+            "stop_lat": 10.0,
+            "stop_lon": 20.0,
+            "stop_name": "First / Main",
+            "wheelchair_boarding": 0
+          },
+          "direction_id": 0,
+          "itineraries": [
+            {
+              "branch_code": "",
+              "canonical_itinerary": true,
+              "direction_headsign": "University",
+              "direction_id": 0,
+              "headsign": "University",
+              "internal_itinerary_id": "20",
+              "is_active": true,
+              "merged_headsign": "University"
+            }
+          ],
+          "schedule_items": [
+            {
+              "arrival_time": 1800000450,
+              "departure_time": 1800000450,
+              "internal_itinerary_id": "20",
+              "is_cancelled": false,
+              "is_last": false,
+              "is_real_time": true,
+              "rt_trip_id": "T20-9",
+              "scheduled_arrival_time": 1800000540,
+              "scheduled_departure_time": 1800000540,
+              "trip_search_key": "TST:1:20:9:0",
+              "wheelchair_accessible": 1,
+              "rt_updated_at": 1799999970
+            },
+            {
+              "arrival_time": 1800002340,
+              "departure_time": 1800002340,
+              "internal_itinerary_id": "20",
+              "is_cancelled": false,
+              "is_last": false,
+              "is_real_time": false,
+              "rt_trip_id": "T20-39",
+              "scheduled_arrival_time": 1800002340,
+              "scheduled_departure_time": 1800002340,
+              "trip_search_key": "TST:1:20:39:0",
+              "wheelchair_accessible": 1
+            }
+          ]
+        }
+      ],
+      "mode_key": "Bus",
+      "mode_name": "Bus",
+      "real_time_route_id": "75",
+      "route_color": "336699",
+      "route_display_short_name": {
+        "boxed_text": "",
+        "elements": [
+          null,
+          "75",
+          null
+        ],
+        "route_name_redundancy": false
+      },
+      "route_image": "",
+      "route_long_name": "Crosstown",
+      "route_network_id": "Test Transit|Testville",
+      "route_network_name": "Test Transit",
+      "route_short_name": "75",
+      "route_text_color": "ffffff",
+      "route_timezone": "America/Winnipeg",
+      "route_type": 3,
+      "sorting_key": "75",
+      "tts_long_name": "Crosstown",
+      "tts_short_name": "75",
+      "vehicle": {
+        "image": "",
+        "name": "bus",
+        "name_inflection": "bus"
+      }
+    },
+    {
+      "alerts": [],
+      "compact_display_short_name": {
+        "boxed_text": "",
+        "elements": [
+          null,
+          "16",
+          null
+        ],
+        "route_name_redundancy": false
+      },
+      "fares": [],
+      "global_route_id": "TST:3",
+      "global_stop_id": "TST:1001",
+      "merged_itineraries": [
+        {
+          "closest_stop": {
+            "city_name": "",
+            "global_stop_id": "TST:1001",
+            "location_type": 0,
+            "parent_station": null,
+            "raw_stop_id": "1001",
+            "route_type": 3,
+            "rt_stop_id": "1001",
+            "stop_code": "1001",
+            "stop_lat": 10.0,
+            "stop_lon": 20.0,
+            "stop_name": "First / Main",
+            "wheelchair_boarding": 0
+          },
+          "direction_id": 1,
+          "itineraries": [
+            {
+              "branch_code": "",
+              "canonical_itinerary": true,
+              "direction_headsign": "Downtown",
+              "direction_id": 1,
+              "headsign": "Downtown",
+              "internal_itinerary_id": "30",
+              "is_active": true,
+              "merged_headsign": "Downtown"
+            }
+          ],
+          "schedule_items": [
+            {
+              "arrival_time": 1800000120,
+              "departure_time": 1800000120,
+              "internal_itinerary_id": "30",
+              "is_cancelled": false,
+              "is_last": false,
+              "is_real_time": false,
+              "rt_trip_id": "T30-2",
+              "scheduled_arrival_time": 1800000120,
+              "scheduled_departure_time": 1800000120,
+              "trip_search_key": "TST:1:30:2:0",
+              "wheelchair_accessible": 1
+            },
+            {
+              "arrival_time": 1800001320,
+              "departure_time": 1800001320,
+              "internal_itinerary_id": "30",
+              "is_cancelled": false,
+              "is_last": false,
+              "is_real_time": false,
+              "rt_trip_id": "T30-22",
+              "scheduled_arrival_time": 1800001320,
+              "scheduled_departure_time": 1800001320,
+              "trip_search_key": "TST:1:30:22:0",
+              "wheelchair_accessible": 1
+            },
+            {
+              "arrival_time": 1800003120,
+              "departure_time": 1800003120,
+              "internal_itinerary_id": "30",
+              "is_cancelled": false,
+              "is_last": true,
+              "is_real_time": false,
+              "rt_trip_id": "T30-52",
+              "scheduled_arrival_time": 1800003120,
+              "scheduled_departure_time": 1800003120,
+              "trip_search_key": "TST:1:30:52:0",
+              "wheelchair_accessible": 1
+            }
+          ]
+        }
+      ],
+      "mode_key": "Bus",
+      "mode_name": "Bus",
+      "real_time_route_id": "16",
+      "route_color": "336699",
+      "route_display_short_name": {
+        "boxed_text": "",
+        "elements": [
+          null,
+          "16",
+          null
+        ],
+        "route_name_redundancy": false
+      },
+      "route_image": "",
+      "route_long_name": "Riverside",
+      "route_network_id": "Test Transit|Testville",
+      "route_network_name": "Test Transit",
+      "route_short_name": "16",
+      "route_text_color": "ffffff",
+      "route_timezone": "America/Winnipeg",
+      "route_type": 3,
+      "sorting_key": "16",
+      "tts_long_name": "Riverside",
+      "tts_short_name": "16",
+      "vehicle": {
+        "image": "",
+        "name": "bus",
+        "name_inflection": "bus"
+      }
+    }
+  ]
+}
