@@ -1,0 +1,29 @@
+# Design decisions (approved 2026-12-19)
+
+The build spec is followed except where listed here.
+
+## Changes from the spec
+
+| Spec | Decision | Why |
+|---|---|---|
+| Domain `transit_app` | `transit_api` | `conallob/homeassistant-transit` already uses `transit_app`, and two repositories cannot install the same domain. |
+| Active window 00:00 to 23:59 | 07:00 to 09:30 | All day at 5 minutes on weekdays is up to 6,624 calls a month, over the 1,400 budget. The new default is at most 690. |
+| Real responses committed as fixtures | Real captures in `tests/fixtures/private/` (gitignored); committed fixtures use invented values | Transit API terms limit keeping and sharing API data. |
+| `strings.json` and `translations/en.json` | `translations/en.json` only | Custom integrations no longer use `strings.json`. |
+| HACS only | Home Assistant Marketplace (2026.11+), HACS for older versions | HACS became part of Home Assistant. |
+
+Added: `brand/icon.png` (original artwork), `scripts/capture_fixtures.py`.
+
+## Smaller calls
+
+- Departure calls send `exclude_terminal_arrivals=true`, so a bus ending its
+  route at the stop is not shown as one you can board.
+- The `upcoming` attribute is kept out of recorder history.
+- Entries sharing a key share one monthly counter. Each entry stops when that
+  total reaches its own budget.
+- Editing filters in options updates the entry's unique ID.
+
+## Publishing is gated
+
+Nothing is made public until Transit has had 10 business days' notice and has
+answered. See the terms: https://transitapp.com/reports/API_terms.pdf

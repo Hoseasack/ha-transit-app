@@ -1,0 +1,15 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["A", "ASYNC", "B", "C4", "DTZ", "E", "F", "G", "I", "LOG", "PERF", "PIE", "RET", "RUF", "SIM", "T20", "UP", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["T20"]
