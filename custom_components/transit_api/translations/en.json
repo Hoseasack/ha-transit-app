@@ -1,0 +1,25 @@
+{
+  "exceptions": {
+    "api_rate_limited": {
+      "message": "Transit reports too many calls. Try again in {seconds} seconds."
+    },
+    "budget_exhausted": {
+      "message": "This month's call budget is used up, so nothing was fetched."
+    },
+    "invalid_key": {
+      "message": "Transit refused the API key. Enter a new one in the integration."
+    },
+    "rate_limited": {
+      "message": "No call can be made yet. Try again in {seconds} seconds."
+    },
+    "refresh_failed": {
+      "message": "Could not get departures from Transit."
+    }
+  },
+  "issues": {
+    "monthly_budget": {
+      "description": "The monthly call budget for your API key is used up, so departures for {stop} are no longer updated. Polling resumes next month. To resume sooner, raise the budget in the integration's options, staying within your key's limit.",
+      "title": "Transit call budget used up for {stop}"
+    }
+  }
+}

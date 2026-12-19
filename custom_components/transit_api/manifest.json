@@ -1,9 +1,16 @@
 {
   "domain": "transit_api",
   "name": "Transit",
-  "categories": ["vehicles_transport.public_transport"],
-  "codeowners": ["@Hoseasack"],
-  "connectivity": ["cloud"],
+  "categories": [
+    "vehicles_transport.public_transport"
+  ],
+  "codeowners": [
+    "@Hoseasack"
+  ],
+  "config_flow": true,
+  "connectivity": [
+    "cloud"
+  ],
   "documentation": "https://github.com/Hoseasack/ha-transit-app",
   "integration_type": "service",
   "iot_class": "cloud_polling",

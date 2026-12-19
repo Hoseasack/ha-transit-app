@@ -7,7 +7,7 @@ The build spec is followed except where listed here.
 | Spec | Decision | Why |
 |---|---|---|
 | Domain `transit_app` | `transit_api` | `conallob/homeassistant-transit` already uses `transit_app`, and two repositories cannot install the same domain. |
-| Active window 00:00 to 23:59 | 07:00 to 09:30 | All day at 5 minutes on weekdays is up to 6,624 calls a month, over the 1,400 budget. The new default is at most 690. |
+| Active window 00:00 to 23:59 | 07:00 to 09:30 | All day at 5 minutes on weekdays is up to 6,624 calls a month, over the 1,400 budget. The new default is at most 713 (31 calls a day, both ends of the window included, over 23 weekdays). |
 | Real responses committed as fixtures | Real captures in `tests/fixtures/private/` (gitignored); committed fixtures use invented values | Transit API terms limit keeping and sharing API data. |
 | `strings.json` and `translations/en.json` | `translations/en.json` only | Custom integrations no longer use `strings.json`. |
 | HACS only | Home Assistant Marketplace (2026.11+), HACS for older versions | HACS became part of Home Assistant. |
@@ -25,6 +25,11 @@ Added: `brand/icon.png` (original artwork), `scripts/capture_fixtures.py`.
 - Every attempted call counts against the month, including failed ones.
 - The monthly counter resets on the 1st in UTC. Transit does not say which time
   zone it uses.
+- When both a headsign and a route filter are set, a departure must match both.
+- The window includes its start and end minutes. A window that crosses midnight
+  belongs to the day it starts on.
+- A poll also runs when the window opens, so a long interval does not delay the
+  first departures of the day.
 
 ## Publishing is gated
 
