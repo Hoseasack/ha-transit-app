@@ -30,6 +30,12 @@ Added: `brand/icon.png` (original artwork), `scripts/capture_fixtures.py`.
   belongs to the day it starts on.
 - A poll also runs when the window opens, so a long interval does not delay the
   first departures of the day.
+- The filter lists accept typed values, because a route that is not running
+  during setup is not listed.
+- Setting up a stop costs three calls (key check, stop search, filter lookup).
+  Reusing a saved key skips the check.
+- Reauthentication applies the new key to every stop that used the refused one.
+  Changing the key in reconfigure affects only that stop.
 
 ## Publishing is gated
 

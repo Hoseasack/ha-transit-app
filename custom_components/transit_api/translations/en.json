@@ -1,4 +1,86 @@
 {
+  "config": {
+    "abort": {
+      "already_configured": "This stop is already set up with the same filters.",
+      "already_in_progress": "This stop is already being set up.",
+      "reauth_successful": "The API key was updated.",
+      "reconfigure_successful": "The changes were saved."
+    },
+    "error": {
+      "budget_exhausted": "This month's call budget for this key is used up.",
+      "cannot_connect": "Could not reach Transit. Check your connection and try again.",
+      "invalid_auth": "Transit refused this API key.",
+      "no_stops": "No stops found there. Move the point or widen the radius.",
+      "quota_exceeded": "Transit reports too many calls. Wait a few minutes. If your monthly quota is used up, wait until next month.",
+      "rate_limited": "No call can be made for this key yet. Wait a few minutes and try again.",
+      "unknown": "Something unexpected went wrong. Check the logs and try again."
+    },
+    "step": {
+      "user": {
+        "title": "API key",
+        "menu_options": {
+          "reuse_key": "Use a saved key",
+          "new_key": "Enter a different key"
+        }
+      },
+      "new_key": {
+        "title": "API key",
+        "description": "Each user needs their own key. [Request one from Transit]({url}).\n\nDeparture times come from Transit and may be inaccurate. Powered by Transit.",
+        "data": {
+          "api_key": "API key"
+        }
+      },
+      "reuse_key": {
+        "title": "Choose a saved key",
+        "data": {
+          "saved_key": "Saved key"
+        }
+      },
+      "location": {
+        "title": "Where to search",
+        "data": {
+          "latitude": "Latitude",
+          "longitude": "Longitude",
+          "radius": "Search radius"
+        }
+      },
+      "stop": {
+        "title": "Choose a stop",
+        "data": {
+          "stop_id": "Stop"
+        }
+      },
+      "filters": {
+        "title": "Filters (optional)",
+        "description": "Leave both empty to show everything. A departure must match both when both are set. Only services running soon are listed; you can type others.",
+        "data": {
+          "headsigns": "Headsigns",
+          "routes": "Routes"
+        }
+      },
+      "reauth_confirm": {
+        "title": "New API key needed",
+        "description": "Transit refused the saved key. A new key is applied to every stop that used the old one. [Get a key]({url}).",
+        "data": {
+          "api_key": "API key"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure",
+        "menu_options": {
+          "reconfigure_key": "Change the API key",
+          "location": "Change the stop"
+        }
+      },
+      "reconfigure_key": {
+        "title": "Change the API key",
+        "description": "This changes the key for this stop only. [Get a key]({url}).",
+        "data": {
+          "api_key": "API key"
+        }
+      }
+    }
+  },
   "exceptions": {
     "api_rate_limited": {
       "message": "Transit reports too many calls. Try again in {seconds} seconds."
@@ -20,6 +102,47 @@
     "monthly_budget": {
       "description": "The monthly call budget for your API key is used up, so departures for {stop} are no longer updated. Polling resumes next month. To resume sooner, raise the budget in the integration's options, staying within your key's limit.",
       "title": "Transit call budget used up for {stop}"
+    }
+  },
+  "options": {
+    "error": {
+      "duplicate": "Another entry already has this stop with these filters."
+    },
+    "step": {
+      "init": {
+        "title": "Options",
+        "description": "The free key allows 1,500 calls a month and 5 a minute.",
+        "data": {
+          "polling_enabled": "Polling enabled",
+          "poll_interval": "Poll interval",
+          "active_days": "Active days",
+          "window_start": "Active window start",
+          "window_end": "Active window end",
+          "monthly_budget": "Monthly call budget",
+          "max_departures": "Departures to request",
+          "headsigns": "Headsigns",
+          "routes": "Routes"
+        },
+        "data_description": {
+          "polling_enabled": "When off, departures update only with the refresh action.",
+          "window_end": "May be earlier than the start, for a window that crosses midnight.",
+          "monthly_budget": "Shared by all stops on the same key. Polling pauses when it is reached.",
+          "routes": "Leave both empty to show everything. A departure must match both when both are set."
+        }
+      }
+    }
+  },
+  "selector": {
+    "weekday": {
+      "options": {
+        "mon": "Monday",
+        "tue": "Tuesday",
+        "wed": "Wednesday",
+        "thu": "Thursday",
+        "fri": "Friday",
+        "sat": "Saturday",
+        "sun": "Sunday"
+      }
     }
   }
 }

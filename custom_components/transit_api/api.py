@@ -89,6 +89,11 @@ class TransitClient:
         self._session = session
         self._api_key = api_key.strip()
 
+    async def async_check_key(self) -> None:
+        """Make one call that only tests whether the key works."""
+        # An unknown stop returns an empty list and says nothing about the user.
+        await self.async_stop_departures("0:0", 1)
+
     async def async_nearby_stops(
         self, latitude: float, longitude: float, max_distance: int
     ) -> list[Stop]:

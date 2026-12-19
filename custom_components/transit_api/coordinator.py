@@ -146,6 +146,9 @@ class TransitCoordinator(DataUpdateCoordinator[tuple[Departure, ...]]):
         self._max_wait = 0.0
         self._warned_rate_limit = False
         self._key_refused = False
+        # Everything seen before filtering, to offer in the options.
+        self.seen_headsigns: set[str] = set()
+        self.seen_routes: set[str] = set()
 
     @property
     def upcoming(self) -> list[Departure]:
@@ -241,6 +244,8 @@ class TransitCoordinator(DataUpdateCoordinator[tuple[Departure, ...]]):
         """Apply the filters, then keep the soonest that have not left."""
         now = dt_util.utcnow()
         headsigns, routes = self.settings.headsigns, self.settings.routes
+        self.seen_headsigns.update(d.headsign for d in departures)
+        self.seen_routes.update(d.route_short_name for d in departures)
         matching = [
             d
             for d in departures

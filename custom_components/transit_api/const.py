@@ -7,6 +7,9 @@ BASE_URL: Final = "https://external.transitapp.com/v4/public/"
 
 CONF_STOP_ID: Final = "stop_id"
 CONF_STOP_NAME: Final = "stop_name"
+# Seen during setup, so the options can offer them without another call.
+CONF_KNOWN_HEADSIGNS: Final = "known_headsigns"
+CONF_KNOWN_ROUTES: Final = "known_routes"
 
 CONF_POLLING_ENABLED: Final = "polling_enabled"
 CONF_POLL_INTERVAL: Final = "poll_interval"
