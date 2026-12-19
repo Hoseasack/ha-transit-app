@@ -4,6 +4,8 @@ from typing import Final
 
 DOMAIN: Final = "transit_api"
 BASE_URL: Final = "https://external.transitapp.com/v4/public/"
+# The API terms require crediting Transit wherever its data is shown.
+ATTRIBUTION: Final = "Powered by Transit"
 
 CONF_STOP_ID: Final = "stop_id"
 CONF_STOP_NAME: Final = "stop_name"

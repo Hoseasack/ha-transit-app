@@ -362,6 +362,21 @@ async def test_budget_stops_polling_and_raises_an_issue(
     assert not budget_issues(hass)
 
 
+async def test_budget_issue_clears_with_polling_off(
+    hass: HomeAssistant, api: AiohttpClientMocker, clock: Any
+) -> None:
+    """A new month clears the issue even when nothing is ever polled."""
+    _, coordinator = await setup(hass, polling_enabled=False, monthly_budget=1)
+    await coordinator.async_manual_refresh()
+    await pass_time(hass, clock, minutes=1)
+    assert budget_issues(hass)
+
+    clock.move_to(datetime(2027, 2, 1, 8, 0, tzinfo=UTC))
+    await pass_time(hass, clock, seconds=1)
+
+    assert not budget_issues(hass)
+
+
 async def test_removing_the_entry_removes_its_issue(
     hass: HomeAssistant, api: AiohttpClientMocker
 ) -> None:

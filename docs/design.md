@@ -36,6 +36,14 @@ Added: `brand/icon.png` (original artwork), `scripts/capture_fixtures.py`.
   Reusing a saved key skips the check.
 - Reauthentication applies the new key to every stop that used the refused one.
   Changing the key in reconfigure affects only that stop.
+- After failed updates, cached departures stay on show for 15 minutes or three
+  poll intervals, whichever is longer. After that the sensors are unavailable.
+- Both departure sensors carry the `upcoming` list, which starts with the next
+  departure.
+- Entities credit "Powered by Transit" in their attribution attribute. This does
+  not replace the logo the API terms ask for.
+- Diagnostics redact the stop's name and the entry's title and ID as well as the
+  key and stop ID. Headsigns, routes and departure times remain.
 
 ## Publishing is gated
 

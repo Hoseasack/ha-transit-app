@@ -1,0 +1,28 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "real_time": {
+        "default": "mdi:calendar-clock",
+        "state": {
+          "on": "mdi:access-point"
+        }
+      }
+    },
+    "sensor": {
+      "following_departure": {
+        "default": "mdi:bus-clock"
+      },
+      "monthly_api_calls": {
+        "default": "mdi:counter"
+      },
+      "next_departure": {
+        "default": "mdi:bus-clock"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "service": "mdi:refresh"
+    }
+  }
+}

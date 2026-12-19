@@ -81,6 +81,24 @@
       }
     }
   },
+  "entity": {
+    "binary_sensor": {
+      "real_time": {
+        "name": "Real-time data"
+      }
+    },
+    "sensor": {
+      "following_departure": {
+        "name": "Following departure"
+      },
+      "monthly_api_calls": {
+        "name": "Monthly API calls"
+      },
+      "next_departure": {
+        "name": "Next departure"
+      }
+    }
+  },
   "exceptions": {
     "api_rate_limited": {
       "message": "Transit reports too many calls. Try again in {seconds} seconds."
@@ -90,6 +108,9 @@
     },
     "invalid_key": {
       "message": "Transit refused the API key. Enter a new one in the integration."
+    },
+    "no_target": {
+      "message": "Choose a Transit stop that is loaded."
     },
     "rate_limited": {
       "message": "No call can be made yet. Try again in {seconds} seconds."
@@ -143,6 +164,12 @@
         "sat": "Saturday",
         "sun": "Sunday"
       }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Refresh departures",
+      "description": "Fetches fresh departures now, even outside the active window. Uses one call for each targeted stop."
     }
   }
 }

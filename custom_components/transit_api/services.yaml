@@ -1,0 +1,6 @@
+refresh:
+  target:
+    entity:
+      integration: transit_api
+    device:
+      integration: transit_api

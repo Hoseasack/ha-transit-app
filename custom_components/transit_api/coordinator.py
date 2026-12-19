@@ -17,7 +17,10 @@ from homeassistant.const import WEEKDAYS
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
 from homeassistant.helpers import issue_registry as ir
-from homeassistant.helpers.event import async_track_time_change
+from homeassistant.helpers.event import (
+    async_track_time_change,
+    async_track_time_interval,
+)
 from homeassistant.helpers.update_coordinator import (
     DataUpdateCoordinator,
     UpdateFailed,
@@ -58,6 +61,11 @@ _LOGGER = logging.getLogger(__name__)
 
 # How long a scheduled poll may wait for a slot when other entries share the key.
 MAX_WAIT_SECONDS = 65.0
+# How often entities re-check which buses have left. Makes no call.
+TICK = timedelta(minutes=1)
+# After failed updates, how long cached times are still worth showing: this or
+# three poll intervals, whichever is longer.
+MIN_STALE_AFTER = timedelta(minutes=15)
 
 type TransitConfigEntry = ConfigEntry[TransitCoordinator]
 
@@ -146,6 +154,7 @@ class TransitCoordinator(DataUpdateCoordinator[tuple[Departure, ...]]):
         self._max_wait = 0.0
         self._warned_rate_limit = False
         self._key_refused = False
+        self.last_fetch: datetime | None = None
         # Everything seen before filtering, to offer in the options.
         self.seen_headsigns: set[str] = set()
         self.seen_routes: set[str] = set()
@@ -156,10 +165,23 @@ class TransitCoordinator(DataUpdateCoordinator[tuple[Departure, ...]]):
         now = dt_util.utcnow()
         return [d for d in self.data if d.departure_time > now]
 
+    @property
+    def has_usable_data(self) -> bool:
+        """Say whether there is something current enough to show."""
+        if self.last_update_success:
+            return True
+        if self.last_fetch is None or not self.upcoming:
+            return False
+        stale_after = max(MIN_STALE_AFTER, self.settings.interval * 3)
+        return dt_util.utcnow() - self.last_fetch < stale_after
+
     @callback
     def async_start(self) -> None:
         """Finish setup and watch for the daily window to open."""
         self._max_wait = MAX_WAIT_SECONDS
+        self.config_entry.async_on_unload(
+            async_track_time_interval(self.hass, self._async_tick, TICK)
+        )
         if not self.settings.polling_enabled:
             return
         start = self.settings.window_start
@@ -236,6 +258,7 @@ class TransitCoordinator(DataUpdateCoordinator[tuple[Departure, ...]]):
             self._key_refused = True
             raise
         self._key_refused = False
+        self.last_fetch = dt_util.utcnow()
         self.limiter.note_success()
         self._warned_rate_limit = False
         return self._select(departures)
@@ -264,6 +287,12 @@ class TransitCoordinator(DataUpdateCoordinator[tuple[Departure, ...]]):
             settings.window_start,
             settings.window_end,
         )
+
+    @callback
+    def _async_tick(self, now: datetime) -> None:
+        """Let entities drop departed buses and follow the call count."""
+        self._async_sync_budget_issue()
+        self.async_update_listeners()
 
     @callback
     def _async_window_opened(self, now: datetime) -> None:
