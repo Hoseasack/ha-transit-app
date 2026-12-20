@@ -238,8 +238,8 @@ Transit reports too many calls, the integration waits as long as Transit asks, o
 1, 5, then 15 minutes.
 
 **No departures, or `unknown`.** Check the active days and window, whether
-polling is enabled, whether a presence zone is set and empty, and your route and headsign filters. There may also be
-nothing scheduled soon. Departures that end at your stop are not shown. Try the
+polling is enabled, whether a presence zone is set and empty, and your route and
+headsign filters. There may also be nothing scheduled soon. Departures that end at your stop are not shown. Try the
 refresh action.
 
 **Sensors are `unavailable`.** Updates have been failing for a while. The last
