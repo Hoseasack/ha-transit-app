@@ -4,7 +4,17 @@ See the next departures from your stop in Home Assistant, using real-time data
 where Transit has it and the timetable where it does not. Data comes from the
 [Transit](https://transitapp.com/) API, with your own key.
 
-_Screenshot to be added._
+<!-- LOGO: after Transit sends the "Powered by Transit" logo, save it as
+docs/images/powered-by-transit.png and replace this comment with:
+![Powered by Transit](docs/images/powered-by-transit.png)
+-->
+
+<!-- SCREENSHOT: save a screenshot of the dashboard card as
+docs/images/dashboard-card.png and replace this comment with:
+![Next departures on a Home Assistant dashboard](docs/images/dashboard-card.png)
+-->
+
+_Logo and screenshot to be added._
 
 ## Watch your quota
 
@@ -244,3 +254,5 @@ python3.14 -m venv .venv
 Tests use invented data in `tests/fixtures/` and never call the live API.
 `scripts/capture_fixtures.py` records real responses to check field names; they
 go to `tests/fixtures/private/`, which Git ignores. Do not commit them.
+
+To publish a release, see [docs/releasing.md](docs/releasing.md).
