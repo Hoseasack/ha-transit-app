@@ -485,6 +485,8 @@ async def test_options(hass: HomeAssistant, api: AiohttpClientMocker) -> None:
         "window_end": "09:30:00",
         "monthly_budget": 1400,
         "max_departures": 10,
+        "presence_zones": [],
+        "presence_trackers": [],
         "headsigns": [],
         "routes": [],
     }
@@ -498,6 +500,8 @@ async def test_options(hass: HomeAssistant, api: AiohttpClientMocker) -> None:
         "window_end": "10:00:00",
         "monthly_budget": 900.0,
         "max_departures": 5.0,
+        "presence_zones": ["zone.home"],
+        "presence_trackers": ["person.ann"],
         "headsigns": ["Downtown"],
         "routes": [],
     }

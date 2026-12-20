@@ -22,6 +22,8 @@ CONF_MONTHLY_BUDGET: Final = "monthly_budget"
 CONF_MAX_DEPARTURES: Final = "max_departures"
 CONF_HEADSIGNS: Final = "headsigns"
 CONF_ROUTES: Final = "routes"
+CONF_PRESENCE_ZONES: Final = "presence_zones"
+CONF_PRESENCE_TRACKERS: Final = "presence_trackers"
 
 DEFAULT_POLL_INTERVAL: Final = 5
 DEFAULT_ACTIVE_DAYS: Final = ("mon", "tue", "wed", "thu", "fri")

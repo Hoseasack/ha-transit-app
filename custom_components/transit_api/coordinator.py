@@ -1,8 +1,8 @@
 """Decide when to call the API and hold the upcoming departures.
 
 The free key is small, so every path to a call is deliberate: scheduled polls only
-inside the active window, never more than the shared limiter allows, and nothing
-that retries on its own.
+inside the active window and, if asked, only while someone is in a chosen zone,
+never more than the shared limiter allows, and nothing that retries on its own.
 """
 
 import logging
@@ -13,11 +13,23 @@ from datetime import datetime, time, timedelta
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import WEEKDAYS
-from homeassistant.core import HomeAssistant, callback
+from homeassistant.const import (
+    STATE_HOME,
+    STATE_UNAVAILABLE,
+    STATE_UNKNOWN,
+    WEEKDAYS,
+)
+from homeassistant.core import (
+    Event,
+    EventStateChangedData,
+    HomeAssistant,
+    State,
+    callback,
+)
 from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.event import (
+    async_track_state_change_event,
     async_track_time_change,
     async_track_time_interval,
 )
@@ -41,6 +53,8 @@ from .const import (
     CONF_MONTHLY_BUDGET,
     CONF_POLL_INTERVAL,
     CONF_POLLING_ENABLED,
+    CONF_PRESENCE_TRACKERS,
+    CONF_PRESENCE_ZONES,
     CONF_ROUTES,
     CONF_STOP_ID,
     CONF_STOP_NAME,
@@ -83,6 +97,8 @@ class Settings:
     max_departures: int
     headsigns: frozenset[str]
     routes: frozenset[str]
+    presence_zones: frozenset[str]
+    presence_trackers: frozenset[str]
 
     @classmethod
     def from_options(cls, options: Mapping[str, Any]) -> Settings:
@@ -105,6 +121,8 @@ class Settings:
             max_departures=min(max(departures, 1), MAX_MAX_DEPARTURES),
             headsigns=frozenset(options.get(CONF_HEADSIGNS, ())),
             routes=frozenset(options.get(CONF_ROUTES, ())),
+            presence_zones=frozenset(options.get(CONF_PRESENCE_ZONES, ())),
+            presence_trackers=frozenset(options.get(CONF_PRESENCE_TRACKERS, ())),
         )
 
 
@@ -117,6 +135,14 @@ def is_active(now: datetime, days: frozenset[str], start: time, end: time) -> bo
     # The window crosses midnight and belongs to the day it starts on.
     yesterday = WEEKDAYS[(now.weekday() - 1) % 7] in days
     return (today and clock >= start) or (yesterday and clock <= end)
+
+
+def zone_names(zone: State) -> set[str]:
+    """Return the states a tracker takes while it is in this zone."""
+    names = {zone.name.casefold()}
+    if zone.entity_id == "zone.home":
+        names.add(STATE_HOME)
+    return names
 
 
 def budget_issue_id(entry_id: str) -> str:
@@ -155,6 +181,7 @@ class TransitCoordinator(DataUpdateCoordinator[tuple[Departure, ...]]):
         self._warned_rate_limit = False
         self._key_refused = False
         self.last_fetch: datetime | None = None
+        self._was_present = True
         # Everything seen before filtering, to offer in the options.
         self.seen_headsigns: set[str] = set()
         self.seen_routes: set[str] = set()
@@ -184,6 +211,14 @@ class TransitCoordinator(DataUpdateCoordinator[tuple[Departure, ...]]):
         )
         if not self.settings.polling_enabled:
             return
+        watched = self.settings.presence_zones | self.settings.presence_trackers
+        if self.settings.presence_zones:
+            self._was_present = self._someone_present()
+            self.config_entry.async_on_unload(
+                async_track_state_change_event(
+                    self.hass, sorted(watched), self._async_presence_changed
+                )
+            )
         start = self.settings.window_start
         self.config_entry.async_on_unload(
             async_track_time_change(
@@ -281,11 +316,62 @@ class TransitCoordinator(DataUpdateCoordinator[tuple[Departure, ...]]):
     def _should_poll(self) -> bool:
         """Say whether a scheduled call is wanted right now."""
         settings = self.settings
-        return settings.polling_enabled and is_active(
-            dt_util.now(),
-            settings.active_days,
-            settings.window_start,
-            settings.window_end,
+        return (
+            settings.polling_enabled
+            and is_active(
+                dt_util.now(),
+                settings.active_days,
+                settings.window_start,
+                settings.window_end,
+            )
+            and self._someone_present()
+        )
+
+    def _someone_present(self) -> bool:
+        """Say whether the chosen zones hold anyone, or true if none are chosen.
+
+        With no trackers chosen, a zone holds someone when its state, the number
+        of people in it, is above zero. With trackers chosen, one of them has to
+        be in one of the zones. If nothing can say yes and something cannot be
+        read, the answer is yes: a missed bus costs more than one extra call.
+        """
+        settings = self.settings
+        if not settings.presence_zones:
+            return True
+        states = self.hass.states
+        zones = [states.get(zone_id) for zone_id in sorted(settings.presence_zones)]
+        if not settings.presence_trackers:
+            counts = [_count(zone) for zone in zones]
+            return any(count is None or count > 0 for count in counts)
+        names: set[str] = set()
+        for zone in zones:
+            if zone is None or zone.state in (STATE_UNKNOWN, STATE_UNAVAILABLE):
+                # A zone that cannot be read cannot rule anyone out.
+                return True
+            names |= zone_names(zone)
+        for tracker_id in sorted(settings.presence_trackers):
+            tracker = states.get(tracker_id)
+            if tracker is None or tracker.state in (STATE_UNKNOWN, STATE_UNAVAILABLE):
+                return True
+            if tracker.state.casefold() in names:
+                return True
+        return False
+
+    @callback
+    def _async_presence_changed(self, event: Event[EventStateChangedData]) -> None:
+        """Poll when someone arrives, instead of up to an interval later."""
+        was_present = self._was_present
+        self._was_present = self._someone_present()
+        if was_present or not self._should_poll():
+            return
+        # Someone going back and forth at the edge of a zone must not spend calls.
+        if (
+            self.last_fetch is not None
+            and dt_util.utcnow() - self.last_fetch < self.settings.interval
+        ):
+            return
+        self.config_entry.async_create_background_task(
+            self.hass, self.async_refresh(), f"{DOMAIN}_someone_arrived"
         )
 
     @callback
@@ -320,6 +406,16 @@ class TransitCoordinator(DataUpdateCoordinator[tuple[Departure, ...]]):
             translation_key="monthly_budget",
             translation_placeholders={"stop": self.config_entry.data[CONF_STOP_NAME]},
         )
+
+
+def _count(zone: State | None) -> int | None:
+    """Return the number of people in a zone, or None if it cannot be read."""
+    if zone is None:
+        return None
+    try:
+        return int(zone.state)
+    except ValueError:
+        return None
 
 
 def _error(key: str, seconds: float | None = None) -> HomeAssistantError:
