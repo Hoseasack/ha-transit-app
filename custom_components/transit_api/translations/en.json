@@ -141,6 +141,8 @@
           "window_end": "Active window end",
           "monthly_budget": "Monthly call budget",
           "max_departures": "Departures to request",
+          "presence_zones": "Only poll when someone is in",
+          "presence_trackers": "Only these people or trackers",
           "headsigns": "Headsigns",
           "routes": "Routes"
         },
@@ -148,6 +150,8 @@
           "polling_enabled": "When off, departures update only with the refresh action.",
           "window_end": "May be earlier than the start, for a window that crosses midnight.",
           "monthly_budget": "Shared by all stops on the same key. Polling pauses when it is reached.",
+          "presence_zones": "Zones such as Home. Polling happens only while at least one of them has someone in it. Leave empty to poll whenever the active window is open.",
+          "presence_trackers": "Optional. Count only these people or device trackers, not everyone, when checking the zones.",
           "routes": "Leave both empty to show everything. A departure must match both when both are set."
         }
       }

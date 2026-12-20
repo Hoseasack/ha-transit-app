@@ -44,6 +44,11 @@ Added: `brand/icon.png` (original artwork), `scripts/capture_fixtures.py`.
   not replace the logo the API terms ask for.
 - Diagnostics redact the stop's name and the entry's title and ID as well as the
   key and stop ID. Headsigns, routes and departure times remain.
+- Presence check (optional, off by default): scheduled polls also need someone in
+  a chosen zone. Zone state (the head count) is used unless trackers are chosen,
+  then a tracker's state must match a chosen zone's name (`home` for `zone.home`).
+  An unreadable zone or tracker counts as present. Arrival triggers one fetch,
+  unless one ran within the last interval. Manual refresh ignores it.
 
 ## Publishing is gated
 

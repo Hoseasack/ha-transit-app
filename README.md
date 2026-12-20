@@ -107,8 +107,35 @@ Open the integration and choose **Configure** on the entry.
 | Active window end | 09:30 | Polling stops. An end earlier than the start crosses midnight. |
 | Monthly call budget | 1400 | When reached, polling pauses until next month and a repair notice appears. |
 | Departures to request | 10 | How many departures to keep, from 1 to 10. |
+| Only poll when someone is in | Empty (off) | Zones such as Home. Polls only while at least one has someone in it. |
+| Only these people or trackers | Empty (everyone) | Count only these people or device trackers when checking the zones. |
 | Headsigns | From setup | Show only these. Empty means all. |
 | Routes | From setup | Show only these. Empty means all. |
+
+### Skip calls when nobody is home
+
+Choose one or more zones under **Only poll when someone is in** and the
+integration makes no scheduled calls while they are empty. This saves calls on
+holidays and when you are visiting someone. It is off until you choose a zone.
+
+- **Zones only.** A zone counts as occupied when its state, the number of people
+  in it, is above zero. This is what the `zone.home` entity shows.
+- **Zones and trackers.** Add people or device trackers under **Only these people
+  or trackers** to count only them. One of them has to be in one of the chosen
+  zones. Use this if guests or a router-tracked device could make the zone look
+  occupied.
+- **The active days and window still apply.** A poll needs both the window and
+  someone in a zone.
+- **Arriving.** When someone arrives and the window is open, the integration
+  fetches at once instead of waiting for the next interval. If it fetched less
+  than one interval ago, it waits for the schedule, so a phone that flips in and
+  out of the zone does not spend calls.
+- **If a zone or tracker cannot be read** (unavailable, or deleted), and nobody
+  else is confirmed in a zone, it polls anyway. A missed bus costs more than one
+  extra call.
+- **Not affected:** the refresh action, and setting up or reconfiguring a stop.
+  Starting Home Assistant with nobody home makes no call, so sensors show
+  `unknown` until the first poll.
 
 ## Entities
 
@@ -211,7 +238,7 @@ Transit reports too many calls, the integration waits as long as Transit asks, o
 1, 5, then 15 minutes.
 
 **No departures, or `unknown`.** Check the active days and window, whether
-polling is enabled, and your route and headsign filters. There may also be
+polling is enabled, whether a presence zone is set and empty, and your route and headsign filters. There may also be
 nothing scheduled soon. Departures that end at your stop are not shown. Try the
 refresh action.
 

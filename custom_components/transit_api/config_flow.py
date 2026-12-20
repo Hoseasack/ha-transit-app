@@ -23,6 +23,8 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
     BooleanSelector,
+    EntitySelector,
+    EntitySelectorConfig,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
@@ -53,6 +55,8 @@ from .const import (
     CONF_MONTHLY_BUDGET,
     CONF_POLL_INTERVAL,
     CONF_POLLING_ENABLED,
+    CONF_PRESENCE_TRACKERS,
+    CONF_PRESENCE_ZONES,
     CONF_ROUTES,
     CONF_STOP_ID,
     CONF_STOP_NAME,
@@ -523,6 +527,8 @@ class TransitOptionsFlow(OptionsFlowWithReload):
             CONF_ACTIVE_DAYS: [d for d in WEEKDAYS if d in settings.active_days],
             CONF_HEADSIGNS: sorted(settings.headsigns),
             CONF_ROUTES: sorted(settings.routes),
+            CONF_PRESENCE_ZONES: sorted(settings.presence_zones),
+            CONF_PRESENCE_TRACKERS: sorted(settings.presence_trackers),
         }
         headsigns = [*entry.data.get(CONF_KNOWN_HEADSIGNS, []), *settings.headsigns]
         routes = [*entry.data.get(CONF_KNOWN_ROUTES, []), *settings.routes]
@@ -559,6 +565,14 @@ class TransitOptionsFlow(OptionsFlowWithReload):
                 vol.Optional(
                     CONF_MAX_DEPARTURES, default=settings.max_departures
                 ): _number(1, MAX_MAX_DEPARTURES),
+                vol.Optional(CONF_PRESENCE_ZONES, default=[]): EntitySelector(
+                    EntitySelectorConfig(domain="zone", multiple=True)
+                ),
+                vol.Optional(CONF_PRESENCE_TRACKERS, default=[]): EntitySelector(
+                    EntitySelectorConfig(
+                        domain=["person", "device_tracker"], multiple=True
+                    )
+                ),
                 vol.Optional(CONF_HEADSIGNS, default=[]): _filter_selector(headsigns),
                 vol.Optional(CONF_ROUTES, default=[]): _filter_selector(routes),
             }

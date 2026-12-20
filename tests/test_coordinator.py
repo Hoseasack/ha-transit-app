@@ -412,6 +412,217 @@ async def test_unloaded_entry_stops_calling(
     assert api.call_count == 0
 
 
+def set_zone(hass: HomeAssistant, people: int, entity_id: str = "zone.home") -> None:
+    """Say how many people are in a zone."""
+    name = entity_id.removeprefix("zone.").title()
+    hass.states.async_set(entity_id, str(people), {"friendly_name": name})
+
+
+def set_person(hass: HomeAssistant, where: str, entity_id: str = "person.ann") -> None:
+    """Say where a person is: home, not_home or the name of a zone."""
+    hass.states.async_set(entity_id, where)
+
+
+async def test_presence_off_by_default(
+    hass: HomeAssistant, api: AiohttpClientMocker
+) -> None:
+    """Without a zone chosen, an empty house changes nothing."""
+    set_zone(hass, 0)
+
+    await setup(hass)
+
+    assert api.call_count == 1
+
+
+async def test_nobody_in_the_zone_means_no_calls(
+    hass: HomeAssistant, api: AiohttpClientMocker, clock: Any
+) -> None:
+    """Inside the window, with the zone empty, nothing is called and nothing fails."""
+    set_zone(hass, 0)
+
+    _, coordinator = await setup(hass, presence_zones=["zone.home"])
+    await pass_time(hass, clock, minutes=11)
+
+    assert api.call_count == 0
+    assert coordinator.data == ()
+    assert coordinator.last_update_success
+
+
+async def test_someone_in_the_zone_means_polling(
+    hass: HomeAssistant, api: AiohttpClientMocker, clock: Any
+) -> None:
+    """With someone in the zone, it polls as usual."""
+    set_zone(hass, 1)
+
+    await setup(hass, presence_zones=["zone.home"])
+    assert api.call_count == 1
+    await pass_time(hass, clock, minutes=5, seconds=1)
+
+    assert api.call_count == 2
+
+
+async def test_any_chosen_zone_will_do(
+    hass: HomeAssistant, api: AiohttpClientMocker
+) -> None:
+    """One occupied zone is enough."""
+    set_zone(hass, 0)
+    set_zone(hass, 2, "zone.work")
+
+    await setup(hass, presence_zones=["zone.home", "zone.work"])
+
+    assert api.call_count == 1
+
+
+async def test_polling_stops_when_the_last_person_leaves(
+    hass: HomeAssistant, api: AiohttpClientMocker, clock: Any
+) -> None:
+    """The next poll after everyone has left makes no call."""
+    set_zone(hass, 1)
+    await setup(hass, presence_zones=["zone.home"])
+
+    set_zone(hass, 0)
+    await pass_time(hass, clock, minutes=5, seconds=1)
+
+    assert api.call_count == 1
+
+
+async def test_arrival_polls_without_waiting_for_the_interval(
+    hass: HomeAssistant, api: AiohttpClientMocker, clock: Any
+) -> None:
+    """Coming home inside the window fetches at once."""
+    set_zone(hass, 0)
+    await setup(hass, presence_zones=["zone.home"], poll_interval=30)
+    assert api.call_count == 0
+
+    set_zone(hass, 1)
+    await hass.async_block_till_done(wait_background_tasks=True)
+
+    assert api.call_count == 1
+
+
+async def test_arrival_outside_the_window_makes_no_call(
+    hass: HomeAssistant, api: AiohttpClientMocker, clock: Any
+) -> None:
+    """Coming home on a Saturday does nothing."""
+    clock.move_to(NOW + timedelta(days=1))
+    set_zone(hass, 0)
+    await setup(hass, presence_zones=["zone.home"])
+
+    set_zone(hass, 1)
+    await hass.async_block_till_done(wait_background_tasks=True)
+
+    assert api.call_count == 0
+
+
+async def test_going_back_and_forth_does_not_spend_calls(
+    hass: HomeAssistant, api: AiohttpClientMocker, clock: Any
+) -> None:
+    """A second arrival within one interval of a fetch waits for the schedule."""
+    set_zone(hass, 0)
+    await setup(hass, presence_zones=["zone.home"], poll_interval=30)
+
+    for _ in range(3):
+        set_zone(hass, 1)
+        await hass.async_block_till_done(wait_background_tasks=True)
+        set_zone(hass, 0)
+        await hass.async_block_till_done(wait_background_tasks=True)
+
+    assert api.call_count == 1
+
+
+async def test_a_zone_that_cannot_be_read_does_not_stop_polling(
+    hass: HomeAssistant, api: AiohttpClientMocker
+) -> None:
+    """A missing or unavailable zone is not proof that nobody is home."""
+    hass.states.async_set("zone.work", "unavailable")
+
+    await setup(hass, presence_zones=["zone.gone", "zone.work"])
+
+    assert api.call_count == 1
+
+
+@pytest.mark.parametrize(
+    ("where", "calls"),
+    [("home", 1), ("not_home", 0), ("Work", 0)],
+)
+async def test_only_chosen_people_count(
+    hass: HomeAssistant, api: AiohttpClientMocker, where: str, calls: int
+) -> None:
+    """Someone else being home does not start polling."""
+    set_zone(hass, 1)
+    set_person(hass, where)
+    set_person(hass, "home", "person.bob")
+
+    await setup(hass, presence_zones=["zone.home"], presence_trackers=["person.ann"])
+
+    assert api.call_count == calls
+
+
+async def test_trackers_are_matched_to_any_chosen_zone_by_name(
+    hass: HomeAssistant, api: AiohttpClientMocker
+) -> None:
+    """A device tracker in the work zone counts when that zone is chosen."""
+    set_zone(hass, 1, "zone.work")
+    hass.states.async_set("device_tracker.car", "Work")
+
+    await setup(
+        hass,
+        presence_zones=["zone.home", "zone.work"],
+        presence_trackers=["device_tracker.car"],
+    )
+
+    assert api.call_count == 1
+
+
+async def test_a_tracker_that_cannot_be_read_does_not_stop_polling(
+    hass: HomeAssistant, api: AiohttpClientMocker
+) -> None:
+    """A dead phone is not proof that nobody is home."""
+    set_zone(hass, 1)
+    hass.states.async_set("device_tracker.phone", "unavailable")
+
+    await setup(
+        hass,
+        presence_zones=["zone.home"],
+        presence_trackers=["device_tracker.phone"],
+    )
+
+    assert api.call_count == 1
+
+
+async def test_arrival_of_a_chosen_person_polls(
+    hass: HomeAssistant, api: AiohttpClientMocker
+) -> None:
+    """The tracker changing to the zone starts a fetch."""
+    set_zone(hass, 0)
+    set_person(hass, "not_home")
+    await setup(
+        hass,
+        presence_zones=["zone.home"],
+        presence_trackers=["person.ann"],
+        poll_interval=30,
+    )
+    assert api.call_count == 0
+
+    set_person(hass, "home")
+    await hass.async_block_till_done(wait_background_tasks=True)
+
+    assert api.call_count == 1
+
+
+async def test_manual_refresh_ignores_presence(
+    hass: HomeAssistant, api: AiohttpClientMocker
+) -> None:
+    """The refresh action works with nobody home."""
+    set_zone(hass, 0)
+    _, coordinator = await setup(hass, presence_zones=["zone.home"])
+
+    await coordinator.async_manual_refresh()
+
+    assert api.call_count == 1
+    assert coordinator.data
+
+
 @pytest.mark.parametrize("options", [{}, {"polling_enabled": False}])
 async def test_manual_refresh_ignores_the_window(
     hass: HomeAssistant,
