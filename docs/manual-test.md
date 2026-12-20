@@ -125,7 +125,7 @@ share it.
    logo, and whether Home Assistant's history of departure times is acceptable
    under their terms.
 2. Wait the 10 business days their terms require, and for their answer.
-3. Add the logo and a screenshot to the README.
+3. Add the logo and a screenshot to the README (the spots are marked in it).
 4. Make the repository public and add topics such as `home-assistant` and `hacs`.
 5. Check that HACS validation and hassfest both pass.
-6. Confirm that you want the release published.
+6. Follow [releasing.md](releasing.md). It ends with you publishing the draft.

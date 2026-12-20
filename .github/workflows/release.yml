@@ -1,0 +1,74 @@
+name: Release
+
+# Push a tag such as v0.1.0 to run this. It checks the version, runs the tests,
+# builds transit_api.zip and attaches it to a draft release. Nothing is
+# published until you open the draft on GitHub and choose Publish.
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: version
+        name: Check the tag, manifest and changelog agree
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#v}"
+          manifest="$(jq -r .version custom_components/transit_api/manifest.json)"
+          if [ "$version" != "$manifest" ]; then
+            echo "::error::Tag $TAG does not match manifest version $manifest."
+            exit 1
+          fi
+          heading="$(grep -m1 "^## $version " CHANGELOG.md || true)"
+          if [ -z "$heading" ]; then
+            echo "::error::CHANGELOG.md has no section for $version."
+            exit 1
+          fi
+          if [[ "$heading" == *unreleased* ]]; then
+            echo "::error::Replace (unreleased) with the release date in CHANGELOG.md first."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  tests:
+    needs: check
+    uses: ./.github/workflows/tests.yml
+
+  release:
+    needs: [check, tests]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the zip
+        # Holds transit_api/ at the top, ready to unzip into custom_components.
+        run: git archive --format=zip -o transit_api.zip HEAD:custom_components transit_api
+      - name: Take the notes from the changelog
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          awk -v v="$VERSION" '
+            /^## / { on = index($0, "## " v " ") == 1; next }
+            on
+          ' CHANGELOG.md > notes.md
+      - name: Create a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" transit_api.zip \
+            --draft --verify-tag \
+            --title "$TAG" \
+            --notes-file notes.md
