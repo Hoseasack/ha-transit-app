@@ -1,5 +1,6 @@
 """Keep the README true: its figures, its names and its examples."""
 
+import base64
 import json
 import re
 from datetime import timedelta
@@ -95,6 +96,15 @@ def test_names_match_the_screens() -> None:
     assert "Powered by Transit" in README
 
 
+def test_images_exist() -> None:
+    """Every image the README points to is in the repository."""
+    text = re.sub(r"<!--.*?-->", "", README, flags=re.S)
+    paths = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", text)
+    for path in paths:
+        if not path.startswith("http"):
+            assert (ROOT / path).is_file(), path
+
+
 async def test_dashboard_card(
     hass: HomeAssistant, aioclient_mock: AiohttpClientMocker
 ) -> None:
@@ -164,3 +174,12 @@ async def test_action_example(
         aioclient_mock,
         {"alias": "Try it", "triggers": [], "actions": [yaml.safe_load(action)]},
     )
+
+
+def test_setup_screen_badge_is_the_published_one() -> None:
+    """The badge on the key screen is the same file as docs/images."""
+    text = TRANSLATIONS["config"]["step"]["new_key"]["description"]
+    (encoded,) = re.findall(r"\(data:image/svg\+xml;base64,([^)]+)\)", text)
+
+    badge = (ROOT / "docs/images/powered-by-transit.svg").read_bytes()
+    assert base64.b64decode(encoded) == badge
