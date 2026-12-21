@@ -261,8 +261,8 @@ check with your transit agency.
 This project is not made, endorsed or supported by Transit. The MIT license
 covers the code, not the data.
 
-**Logo and brand.** The Transit name and the "Powered by Transit" badge are
-Transit's. Transit gave permission to use them in this project (confirmed
+**Logo and brand.** The Transit name, the app icon and the "Powered by Transit"
+badge are Transit's. Transit gave permission to use them in this project (confirmed
 2026-12-21). That permission is for this integration only. The MIT license does
 not cover them, and it does not let you use them in other projects. If you fork
 this repository, ask Transit first.

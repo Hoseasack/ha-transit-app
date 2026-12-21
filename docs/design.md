@@ -12,7 +12,8 @@ The build spec is followed except where listed here.
 | `strings.json` and `translations/en.json` | `translations/en.json` only | Custom integrations no longer use `strings.json`. |
 | HACS only | Home Assistant Marketplace (2026.11+), HACS for older versions | HACS became part of Home Assistant. |
 
-Added: `brand/icon.png` (original artwork), `scripts/capture_fixtures.py`.
+Added: `brand/icon.png` and `icon@2x.png`, `scripts/capture_fixtures.py`. The icon is
+Transit's green app icon from their media kit (see below).
 
 ## Smaller calls
 
@@ -56,6 +57,10 @@ Nothing is made public until Transit has had 10 business days' notice and has
 answered. See the terms: https://transitapp.com/reports/API_terms.pdf
 
 Transit answered on 2026-12-21 and allowed the logo and the brand name to be
-used. The "Powered by Transit" badge is in `docs/images/` (SVG and PNG). It is
-Transit's artwork, used with permission, and is not covered by the MIT license.
+used. The "Powered by Transit" badge is in `docs/images/` (SVG and PNG), and the
+integration icon in `brand/` is Transit's green app icon, resized from the
+540 px PNG in their media kit without other changes (their guidelines ask for no
+stretching, borders or shadows, and for the symbol to keep the app icon shape).
+Both are Transit's artwork, used with permission, and are not covered by the MIT
+license.
 Making the repository public is still the owner's decision.
