@@ -1,2 +1,5 @@
 pytest-homeassistant-custom-component==0.13.375
 ruff==0.17.8
+# Home Assistant 2026.10 needs habluetooth 7.1.2. The test plugin does not pin it,
+# and habluetooth 10 breaks the plugin.
+habluetooth==7.1.2

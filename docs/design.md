@@ -54,3 +54,8 @@ Added: `brand/icon.png` (original artwork), `scripts/capture_fixtures.py`.
 
 Nothing is made public until Transit has had 10 business days' notice and has
 answered. See the terms: https://transitapp.com/reports/API_terms.pdf
+
+Transit answered on 2026-12-21 and allowed the logo and the brand name to be
+used. The "Powered by Transit" badge is in `docs/images/` (SVG and PNG). It is
+Transit's artwork, used with permission, and is not covered by the MIT license.
+Making the repository public is still the owner's decision.

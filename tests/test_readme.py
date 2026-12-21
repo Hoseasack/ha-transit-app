@@ -95,6 +95,15 @@ def test_names_match_the_screens() -> None:
     assert "Powered by Transit" in README
 
 
+def test_images_exist() -> None:
+    """Every image the README points to is in the repository."""
+    text = re.sub(r"<!--.*?-->", "", README, flags=re.S)
+    paths = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", text)
+    for path in paths:
+        if not path.startswith("http"):
+            assert (ROOT / path).is_file(), path
+
+
 async def test_dashboard_card(
     hass: HomeAssistant, aioclient_mock: AiohttpClientMocker
 ) -> None:

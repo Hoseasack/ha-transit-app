@@ -121,11 +121,11 @@ share it.
 
 ## Before a release
 
-1. Fill in and send the notice to Transit. Ask them for the "Powered by Transit"
-   logo, and whether Home Assistant's history of departure times is acceptable
-   under their terms.
-2. Wait the 10 business days their terms require, and for their answer.
-3. Add the logo and a screenshot to the README (the spots are marked in it).
+1. Done: Transit was told and answered on 2026-12-21. They allowed the logo and
+   the brand name.
+2. Done: the "Powered by Transit" badge is in `docs/images/` and the README.
+3. Add a screenshot of your dashboard card to the README (the spot is marked in
+   it). Use your own stop, and check it shows nothing you do not want public.
 4. Make the repository public and add topics such as `home-assistant` and `hacs`.
 5. Check that HACS validation and hassfest both pass.
 6. Follow [releasing.md](releasing.md). It ends with you publishing the draft.
