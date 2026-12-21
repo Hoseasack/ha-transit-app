@@ -4,17 +4,12 @@ See the next departures from your stop in Home Assistant, using real-time data
 where Transit has it and the timetable where it does not. Data comes from the
 [Transit](https://transitapp.com/) API, with your own key.
 
-<!-- LOGO: after Transit sends the "Powered by Transit" logo, save it as
-docs/images/powered-by-transit.png and replace this comment with:
-![Powered by Transit](docs/images/powered-by-transit.png)
--->
+![Powered by Transit](docs/images/powered-by-transit.svg)
 
 <!-- SCREENSHOT: save a screenshot of the dashboard card as
 docs/images/dashboard-card.png and replace this comment with:
 ![Next departures on a Home Assistant dashboard](docs/images/dashboard-card.png)
 -->
-
-_Logo and screenshot to be added._
 
 ## Watch your quota
 
