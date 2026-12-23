@@ -192,7 +192,9 @@ content: |
   No departures to show.
   {% endif %}
 
-  Powered by Transit. Times may be inaccurate.
+  <img src="https://raw.githubusercontent.com/Hoseasack/ha-transit-app/main/docs/images/powered-by-transit.png" width="112" alt="Powered by Transit">
+
+  Times may be inaccurate.
 ```
 
 ## Automation: refresh before leaving home

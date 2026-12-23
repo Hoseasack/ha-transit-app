@@ -1,8 +1,7 @@
 # Transit API v4 notes
 
-Source of truth for the parser. Checked against live responses on 2026-12-19
-(downtown Winnipeg). Example values here are invented. Anything marked
-**unverified** was not observed.
+Source of truth for the parser. Checked against live responses on 2026-12-19.
+Example values here are invented. Anything marked **unverified** was not observed.
 
 ## Requests
 

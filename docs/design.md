@@ -51,13 +51,26 @@ Transit's green app icon from their media kit (see below).
   An unreadable zone or tracker counts as present. Arrival triggers one fetch,
   unless one ran within the last interval. Manual refresh ignores it.
 
-## Publishing is gated
+## Publishing
 
-Nothing is made public until Transit has had 10 business days' notice and has
-answered. See the terms: https://transitapp.com/reports/API_terms.pdf
+The [Transit API terms](https://transitapp.com/reports/API_terms.pdf) ask for
+notice at least 10 business days before others get the integration (section 3.1),
+and written permission for public mentions of Transit (section 3.3). Nothing is
+made public until both are met.
 
-Transit answered on 2026-12-21 and allowed the logo and the brand name to be
-used. The "Powered by Transit" badge is in `docs/images/` (SVG and PNG), and the
+Notice was sent on 2026-12-19. Ten business days end on about 2027-01-06,
+counting Canadian holidays.
+
+Transit answered on 2026-12-21:
+
+- Use on the free tier, with each user holding their own key, is fine.
+- The logo may be shown in the README, the setup screen text and the example
+  dashboard card.
+- The repository and documentation may mention Transit, and the integration may
+  be called "Transit".
+- Nothing else is needed.
+
+The "Powered by Transit" badge is in `docs/images/` (SVG and PNG), and the
 integration icon in `brand/` is Transit's green app icon, resized from the
 540 px PNG in their media kit without other changes (their guidelines ask for no
 stretching, borders or shadows, and for the symbol to keep the app icon shape).
