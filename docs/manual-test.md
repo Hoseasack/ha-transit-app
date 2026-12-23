@@ -17,7 +17,7 @@ everything else at any time, using the refresh action for departures.
 
 ## Install
 
-The repository is private, so copy the folder by hand.
+To test code that is not released yet, copy the folder by hand.
 
 1. On your Mac, from the project folder, make a zip:
 
@@ -121,11 +121,13 @@ share it.
 
 ## Before a release
 
-1. Done: Transit was told and answered on 2026-12-21. They allowed the logo and
-   the brand name.
+1. Done: Transit was given notice on 2026-12-19 and answered on 2026-12-21. See
+   [design.md](design.md#publishing). Do not publish before the notice period
+   ends unless Transit says you may.
 2. Done: the "Powered by Transit" badge is in `docs/images/` and the README.
 3. Add a screenshot of your dashboard card to the README (the spot is marked in
    it). Use your own stop, and check it shows nothing you do not want public.
-4. Make the repository public and add topics such as `home-assistant` and `hacs`.
+4. Make the repository public. HACS needs at least one topic, such as
+   `home-assistant`.
 5. Check that HACS validation and hassfest both pass.
 6. Follow [releasing.md](releasing.md). It ends with you publishing the draft.

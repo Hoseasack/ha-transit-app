@@ -120,6 +120,9 @@ async def test_dashboard_card(
     assert all(line.startswith("|") for line in table), lines
     assert table[2] == "| 16 | Downtown | 08:02 | timetable |"
     assert table[3] == "| BLUE | University | 08:07 | live |"
+    # Transit asks for its logo wherever the departures show.
+    (path,) = re.findall(r'<img src="[^"]+/main/([^"]+)"', "\n".join(lines))
+    assert (ROOT / path).is_file(), path
 
 
 async def test_dashboard_card_with_nothing_to_show(
