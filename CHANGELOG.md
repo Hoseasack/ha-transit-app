@@ -1,8 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
-
-First version.
+## 0.1.0 - Initial Release - December 23, 2026
 
 - Setup from the interface: API key, location, stop, and optional route and
   headsign filters. Reauthentication and reconfiguration.
