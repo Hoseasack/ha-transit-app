@@ -11,6 +11,11 @@ docs/images/dashboard-card.png and replace this comment with:
 ![Next departures on a Home Assistant dashboard](docs/images/dashboard-card.png)
 -->
 
+<!-- ha-marketplace:exclude-start -->
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Hoseasack&repository=ha-transit-app&category=integration)
+<!-- ha-marketplace:exclude-end -->
+
+
 ## Watch your quota
 
 A free Transit API key allows **1,500 calls a month and 5 a minute**. Every
